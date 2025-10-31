@@ -1,34 +1,58 @@
-// app.js - auth guard, nav actions, toasts + notif badge
+// app.js – auth guard (GitHub Pages friendly)
 import { auth, db } from './firebase.js';
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js";
 import { collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
 
+// Toast helper
 const toastEl = document.getElementById('toast');
-export function toast(msg){ if(!toastEl) return; toastEl.textContent = msg; toastEl.classList.add('show'); setTimeout(()=>toastEl.classList.remove('show'), 2500); }
+export function toast(msg){
+  if(!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  setTimeout(()=>toastEl.classList.remove('show'), 2500);
+}
 
+// Normalize current file name (handles /, /repo/, /index.html)
+function currentFile(){
+  let file = location.pathname.split('/').pop();
+  if(!file || file === '') file = 'index.html';
+  return file.toLowerCase();
+}
+
+// Logout → go to login
 const logoutBtn = document.getElementById('logoutBtn');
-if (logoutBtn) logoutBtn.addEventListener('click', async ()=>{ await signOut(auth); window.location.href = 'login.html'; });
+if (logoutBtn) {
+  logoutBtn.addEventListener('click', async ()=>{
+    await signOut(auth);
+    // Use relative path for GitHub Pages
+    window.location.href = 'login.html';
+  });
+}
 
-const publicPages = ['','/','/index.html','index.html','/login.html','login.html','/signup.html','signup.html','/forgot.html','forgot.html'];
-
+// Auth guard
 onAuthStateChanged(auth, (user)=>{
-  const path = location.pathname.endsWith('/') ? 'index.html' : location.pathname.split('/').pop();
-  const isPublic = ['login.html','signup.html','forgot.html'].includes(path);
-  if(!user && !isPublic){ window.location.href = 'login.html'; }
-  if(user && isPublic){ window.location.href = 'index.html'; }
+  const file = currentFile();
+  const PUBLIC = new Set(['login.html','signup.html','forgot.html']); // public pages only
 
-  // Notifications badge
+  // Not signed in → must be on a public page; otherwise redirect to login
+  if(!user && !PUBLIC.has(file)){
+    window.location.replace('login.html');
+    return;
+  }
+
+  // Signed in but on a public page → send to feed (index.html)
+  if(user && PUBLIC.has(file)){
+    window.location.replace('index.html');
+    return;
+  }
+
+  // 🔔 Notifications badge (optional)
   const badge = document.getElementById('notifBadge');
   if(user && badge){
-    const q = query(collection(db,'notifications'), where('recipientUid','==', user.uid), where('read','==', false));
+    const q = query(collection(db,'notifications'),
+      where('recipientUid','==', user.uid),
+      where('read','==', false)
+    );
     onSnapshot(q, (snap)=>{ badge.textContent = `🔔 ${snap.size}`; });
   }
 });
-
-// Reduced motion toggle
-const rm = document.getElementById('reducedMotion');
-if (rm) {
-  rm.addEventListener('change', ()=>{
-    document.documentElement.style.setProperty('scroll-behavior', rm.checked ? 'auto' : 'smooth');
-  });
-}
