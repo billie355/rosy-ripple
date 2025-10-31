@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() { return request.auth != null; }
+    function isOwner(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    match /users/{uid} {
+      allow read: if true; // public profiles
+      allow write: if isOwner(uid);
+      match /followers/{followerUid} { allow read: if true; allow write: if isOwner(uid) || (isSignedIn() && request.auth.uid == followerUid); }
+      match /following/{followingUid} { allow read: if isOwner(uid) || isSignedIn(); allow write: if isOwner(uid); }
+    }
+
+    match /posts/{postId} {
+      allow read: if resource.data.visibility == 'public' || (isSignedIn() && exists(/databases/$(database)/documents/users/$(resource.data.authorUid)/followers/$(request.auth.uid)) ) ;
+      allow create: if isSignedIn() && request.resource.data.authorUid == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.authorUid == request.auth.uid;
+
+      match /likes/{uid} {
+        allow read: if true;
+        allow create: if isSignedIn() && request.auth.uid == uid && !exists(/databases/$(database)/documents/posts/$(postId)/likes/$(uid));
+        allow delete: if isSignedIn() && request.auth.uid == uid;
+      }
+      match /comments/{commentId} {
+        allow read: if true;
+        allow create: if isSignedIn();
+        allow delete: if isSignedIn() && resource.data.authorUid == request.auth.uid;
+      }
+    }
+
+    match /chats/{chatId} {
+      allow read, write: if isSignedIn() && request.auth.uid in resource.data.memberUids;
+      match /messages/{messageId} {
+        allow read, write: if isSignedIn() && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.memberUids;
+      }
+    }
+
+    match /notifications/{notifId} {
+      allow read: if isSignedIn() && resource.data.recipientUid == request.auth.uid;
+      allow create: if isSignedIn();
+      allow update: if isSignedIn() && resource.data.recipientUid == request.auth.uid;
+    }
+  }
+}

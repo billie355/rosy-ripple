@@ -1,0 +1,1 @@
+// guards.js (reserved for role checks)

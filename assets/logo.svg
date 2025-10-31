@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0%" stop-color="#ff79c6"/>
+      <stop offset="50%" stop-color="#ff9ad5"/>
+      <stop offset="100%" stop-color="#ffc0ea"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="90" fill="url(#g)" opacity="0.2"/>
+  <circle cx="100" cy="100" r="60" fill="url(#g)" opacity="0.35"/>
+  <circle cx="100" cy="100" r="30" fill="url(#g)"/>
+  <text x="100" y="115" text-anchor="middle" font-family="Inter,Segoe UI,Arial" font-size="26" fill="#ffffff">RR</text>
+</svg>

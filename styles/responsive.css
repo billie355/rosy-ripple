@@ -1,0 +1,9 @@
+/* responsive.css */
+@media (max-width:768px){
+  .chat-container{grid-template-columns:1fr}
+  .nav .actions{display:none}
+}
+@media (max-width:480px){
+  .container{padding:12px}
+  .card{padding:12px}
+}

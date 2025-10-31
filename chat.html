@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="icon" href="assets/logo.svg"/><link rel="stylesheet" href="styles/base.css"/><link rel="stylesheet" href="styles/theme.css"/><link rel="stylesheet" href="styles/components.css"/><link rel="stylesheet" href="styles/responsive.css"/><title>RosyRipple</title></head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand"><img src="assets/logo.svg" alt="RosyRipple" width="28" height="28"/><span class="brand-name">RosyRipple</span></div>
+    <div class="spacer"></div>
+    <div class="actions">
+      <a href="index.html" class="badge">Feed</a>
+      <a href="#notifications" class="badge" id="notifBadge">🔔 0</a>
+      <a href="chat.html" class="badge">Chats</a>
+      <a href="profile.html" class="badge">Profile</a>
+      <button id="logoutBtn" class="btn">Logout</button>
+    </div>
+  </div>
+</nav>
+  <main class="container chat-container">
+    <aside class="chat-list" id="chatList" aria-label="Chats"></aside>
+    <section class="chat-window">
+      <header style="padding:10px;border-bottom:1px solid #f3e0eb" id="chatHeader">Select a chat</header>
+      <div id="messages" class="chat-messages" aria-live="polite"></div>
+      <div class="chat-input">
+        <input id="msgText" class="input" placeholder="Type a message"/>
+        <input id="msgImage" type="file" accept="image/*"/>
+        <button id="sendBtn" class="btn">Send</button>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">RosyRipple • Chat, share, and shimmer—your pink social space.</footer>
+<div id="toast" class="toast"></div>
+  <script type="module" src="scripts/firebase-config.js"></script>
+  <script type="module" src="scripts/firebase.js"></script>
+  <script type="module" src="scripts/chat.js"></script>
+  <script type="module" src="scripts/app.js"></script>
+</body></html>

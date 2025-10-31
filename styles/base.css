@@ -1,0 +1,27 @@
+/* base.css */
+:root{
+  --pink-1:#ff79c6; --pink-2:#ff9ad5; --pink-3:#ffc0ea; --white:#ffffff; --bg:#fff5fb;
+  --text:#2b2b2b; --muted:#666; --accent:#ff79c6; --shadow:0 8px 24px rgba(255,121,198,.25);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Inter,Segoe UI,system-ui,-apple-system,Arial,sans-serif;color:var(--text);background:var(--bg)}
+a{color:var(--accent);text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:980px;margin:0 auto;padding:16px}
+.btn{background:var(--accent);color:var(--white);border:none;border-radius:12px;padding:12px 16px;cursor:pointer;box-shadow:var(--shadow);transition:transform .2s ease}
+.btn:hover{transform:translateY(-1px)}
+.input{width:100%;padding:12px;border:1px solid #eee;border-radius:12px;background:#fff}
+.card{background:#fff;border:1px solid #f3e0eb;border-radius:16px;box-shadow:var(--shadow);padding:16px;margin:8px 0}
+.nav{position:sticky;top:0;background:#fff8fd;border-bottom:1px solid #f3e0eb;backdrop-filter:saturate(180%) blur(6px);z-index:10}
+.nav-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.nav .brand{display:flex;align-items:center;gap:10px}
+.nav .brand-name{font-weight:700;color:#e02b8a}
+.nav .spacer{flex:1}
+.nav .actions{display:flex;gap:8px}
+.badge{display:inline-block;background:#ffe1f0;color:#e02b8a;border-radius:999px;padding:4px 10px;font-size:12px}
+.footer{padding:40px 16px;text-align:center;color:var(--muted)}
+.skeleton{background:linear-gradient(90deg,#fbe5f1 25%,#fff3f8 37%,#fbe5f1 63%);background-size:400% 100%;animation:skeleton-loading 1.4s ease infinite;border-radius:12px}
+@keyframes skeleton-loading{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#2b2b2b;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);display:none}
+.toast.show{display:block}

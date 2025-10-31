@@ -1,0 +1,15 @@
+/* theme.css: animated pink ripple */
+body::before, body::after{
+  content:'';position:fixed;inset:auto;left:-20%;bottom:-10%;width:140vw;height:60vh;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle at 30% 30%, rgba(255,121,198,.25) 0, transparent 55%),
+             radial-gradient(circle at 70% 60%, rgba(255,154,213,.22) 0, transparent 60%),
+             radial-gradient(circle at 50% 80%, rgba(255,192,234,.18) 0, transparent 65%);
+  filter:blur(30px);animation:ripple 14s ease-in-out infinite;
+}
+@keyframes ripple{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.03)}}
+@media (prefers-reduced-motion: reduce){
+  body::before, body::after{animation:none}
+}
+/* micro-interactions */
+.like{color:#e02b8a;cursor:pointer}
+.like:hover{filter:drop-shadow(0 2px 6px rgba(255,121,198,.4))}
