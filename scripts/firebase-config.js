@@ -1,11 +1,17 @@
-// firebase-config.js (example)
-// 1) Rename this file to firebase-config.js
-// 2) Paste your Firebase project config here (Project Settings > Your apps)
-export const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MSG_SENDER_ID",
-  appId: "YOUR_APP_ID"
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyAcSzndukWx7u95p4opVyQMQuh11BXgxuE",
+  authDomain: "rosy-ripple.firebaseapp.com",
+  projectId: "rosy-ripple",
+  storageBucket: "rosy-ripple.firebasestorage.app",
+  messagingSenderId: "638131563155",
+  appId: "1:638131563155:web:d1ef38eba83a0b9b53fb66"
 };
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
