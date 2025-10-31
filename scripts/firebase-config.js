@@ -4,7 +4,7 @@ import { initializeApp } from "firebase/app";
 // https://firebase.google.com/docs/web/setup#available-libraries
 
 // Your web app's Firebase configuration
-const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: "AIzaSyAcSzndukWx7u95p4opVyQMQuh11BXgxuE",
   authDomain: "rosy-ripple.firebaseapp.com",
   projectId: "rosy-ripple",
